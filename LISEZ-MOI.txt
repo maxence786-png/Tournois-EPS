@@ -1,0 +1,48 @@
+EPS COLLÈGE — MODULE TOURNOIS — VERSION 2
+
+FICHIER À UTILISER
+Application/EPS_College_Tournois_v2.html
+Application complète dans un fichier unique (HTML, CSS et JavaScript intégrés).
+Aucun hébergeur, compte ou accès Internet requis.
+
+FONCTIONNALITÉS
+- Saisie libre des équipes.
+- Suppression individuelle depuis chaque pastille.
+- « Vider les équipes » supprime aussi le calendrier, les scores et les arbitrages associés.
+- Poule toutes-rencontres pour effectifs pairs ou impairs.
+- Chaque paire se rencontre de 1 à 5 fois ; les cycles suivants inversent domicile/extérieur.
+- Répartition des matchs sur plusieurs terrains et vagues.
+- Arbitrage automatique par des équipes qui ne jouent pas dans la même vague.
+- Rotation visant à faire arbitrer chaque équipe au moins une fois si c'est réalisable.
+- Division d'une équipe arbitre pour couvrir plusieurs matchs simultanément ; capacité maximale réglable.
+- Affectations d'arbitrage modifiables manuellement par cases à cocher.
+- Scores, classement automatique, export/import JSON.
+- Grille croisée inspirée du fichier Numbers fourni : équipes en lignes et colonnes, diagonale neutralisée, nombre de rencontres par paire.
+
+ORGANISATION DE L'ARBITRAGE
+Les rencontres d'une journée sont réparties en vagues selon le nombre de terrains.
+Les équipes qui ne jouent pas pendant une vague sont candidates à l'arbitrage.
+Exemple avec 8 équipes et 3 terrains : 3 matchs se jouent simultanément ; les 2 équipes restantes peuvent se répartir les 3 arbitrages (une équipe couvre 2 matchs et l'autre 1).
+Si la division est désactivée, l'application réduit si nécessaire le nombre de terrains simultanés afin de libérer suffisamment d'équipes arbitres.
+Avec seulement 2 équipes, il est impossible de désigner une équipe participante comme arbitre sans qu'elle joue ; l'application signale cette limite.
+
+UTILISATION SUR IPAD
+1. Télécharger le fichier HTML et l'enregistrer dans Fichiers.
+2. Essayer de l'ouvrir dans Safari ou un navigateur qui exécute les fichiers HTML locaux.
+3. Vérifier le fonctionnement sur l'iPad avant une séance réelle.
+4. Utiliser régulièrement « Exporter sauvegarde » et conserver le JSON dans Fichiers.
+
+LIMITES DU MODE SANS HÉBERGEUR
+Un fichier HTML local n'est pas une PWA installable standard sur l'écran d'accueil.
+Selon la méthode d'ouverture et le navigateur iPadOS, l'aperçu local peut ne pas exécuter le JavaScript ou ne pas conserver le stockage local.
+L'export JSON permet de conserver les tournois même si le navigateur ne garde pas les données.
+L'application ne transmet pas les données à un serveur.
+
+TESTS EFFECTUÉS
+- Syntaxe JavaScript vérifiée.
+- Calendriers vérifiés pour 2, 3, 4, 5, 6, 7, 8, 9, 10, 12 et 16 équipes.
+- Vérification que chaque paire se rencontre exactement le nombre de fois demandé, avec des cycles répétés.
+- Répartition automatique des arbitres testée pour des effectifs de 3 à 16 équipes ; chaque équipe arbitre au moins une fois et chaque match reçoit une équipe arbitre dans les configurations testées.
+- Division activée et désactivée testée ; le nombre de terrains est adapté pour maintenir une équipe arbitre disponible par match.
+- Avec 2 équipes, impossibilité d'arbitrage externe signalée.
+- Un test d'utilisation réel sur l'iPad reste à effectuer.
